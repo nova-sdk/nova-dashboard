@@ -16,7 +16,7 @@
                     font-weight="500"
                     fill="white"
                 >
-                    Scientist Verified
+                    AI Template Used
                 </text>
             </svg>
         </template>
