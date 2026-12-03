@@ -59,8 +59,8 @@
         >
             Autolaunched with parameters: {{ parseParams(props.job.parameters) }}
         </v-list-item-subtitle>
-        <v-list-item-subtitle v-if="badges.length > 0" class="py-1">
-            <span v-for="(badge, index) in badges" :key="index" class="d-inline-block mr-1">
+        <v-list-item-subtitle v-if="badges.length > 0" class="py-1 tool-badges">
+            <span v-for="(badge, index) in badges" :key="index" class="d-inline-flex">
                 <component :is="badge" />
             </span>
         </v-list-item-subtitle>
@@ -211,5 +211,13 @@ function setClipboard(text) {
 <style scoped>
 .auto-launch-btn {
     min-width: 0;
+}
+
+.tool-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    overflow: visible;
+    -webkit-line-clamp: unset;
 }
 </style>
