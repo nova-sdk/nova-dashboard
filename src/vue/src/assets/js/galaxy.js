@@ -130,7 +130,8 @@ export async function fetchTools() {
                 description: parseToolHelp(tool.help ?? ""),
                 name: tool.name ?? "Unnamed Tool",
                 version: tool.version ?? "unversioned",
-                documentation: tool.documentation ?? ""
+                documentation: tool.documentation ?? "",
+                badges: Array.isArray(tool.badges) ? tool.badges : []
             }
             if (toolId.includes("prototype")) {
                 category.prototype_tools.push(toolData)

@@ -59,6 +59,11 @@
         >
             Autolaunched with parameters: {{ parseParams(props.job.parameters) }}
         </v-list-item-subtitle>
+        <v-list-item-subtitle v-if="badges.length > 0" class="py-1 tool-badges">
+            <span v-for="(badge, index) in badges" :key="index" class="d-inline-flex">
+                <component :is="badge" />
+            </span>
+        </v-list-item-subtitle>
 
         <template v-slot:append>
             <v-list-item-action class="mr-0">
@@ -110,8 +115,14 @@
 
 <script setup>
 import { storeToRefs } from "pinia"
-import { ref } from "vue"
+import { computed, ref } from "vue"
 
+import AIBadge from "@/components/badges/AIBadge.vue"
+import ChatGPTBadge from "@/components/badges/ChatGPTBadge.vue"
+import ClaudeBadge from "@/components/badges/ClaudeBadge.vue"
+import GeminiBadge from "@/components/badges/GeminiBadge.vue"
+import TemplateUsedBadge from "@/components/badges/TemplateUsedBadge.vue"
+import VerifiedBadge from "@/components/badges/VerifiedBadge.vue"
 import ToolStatus from "@/components/ToolStatus.vue"
 import { useJobStore } from "@/stores/job"
 import { useUserStore } from "@/stores/user"
@@ -136,6 +147,18 @@ const linkCopied = ref(false)
 
 const basePath = import.meta.env.VITE_BASE_PATH
 const snackbarTimeout = 5000 // 5 seconds
+
+const badgeComponents = {
+    ai: AIBadge,
+    chatgpt: ChatGPTBadge,
+    claude: ClaudeBadge,
+    gemini: GeminiBadge,
+    template: TemplateUsedBadge,
+    verified: VerifiedBadge
+}
+const badges = computed(() =>
+    (props.tool.badges ?? []).map((key) => badgeComponents[key]).filter(Boolean)
+)
 
 function canLaunch(jobs, tool_id) {
     return !["submitting", "new", "queued", "running", "ready", "stopping"].includes(
@@ -188,5 +211,13 @@ function setClipboard(text) {
 <style scoped>
 .auto-launch-btn {
     min-width: 0;
+}
+
+.tool-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    overflow: visible;
+    -webkit-line-clamp: unset;
 }
 </style>
