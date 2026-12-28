@@ -1,8 +1,8 @@
 <template>
-    <v-btn icon>
+    <v-btn data-tour="menu" icon>
         <v-icon>mdi-menu</v-icon>
 
-        <v-menu activator="parent" :close-on-content-click="false">
+        <v-menu v-model="menu" activator="parent" :close-on-content-click="false">
             <v-list class="py-0">
                 <v-list-item v-if="is_logged_in" border="b-thin">
                     Logged in as {{ email }}
@@ -36,7 +36,7 @@
                 <v-list-item border="b-thin" class="cursor-pointer" prepend-icon="mdi-help">
                     About This Dashboard
 
-                    <HelpPanel />
+                    <HelpPanel @tour="menu = false" />
                 </v-list-item>
                 <v-list-item
                     v-if="is_logged_in"
@@ -72,7 +72,7 @@
 
 <script setup>
 import { storeToRefs } from "pinia"
-import { computed, onMounted } from "vue"
+import { computed, onMounted, ref } from "vue"
 import { useRoute } from "vue-router"
 
 import ActiveToolsPanel from "@/components/ActiveToolsPanel.vue"
@@ -101,6 +101,7 @@ const galaxyAlias = import.meta.env.VITE_GALAXY_ALIAS
 const galaxyUrl = import.meta.env.VITE_GALAXY_URL
 const novaAlias = import.meta.env.VITE_NOVA_ALIAS
 const loginUrl = computed(() => baseLoginUrl + route.fullPath)
+const menu = ref(false)
 
 onMounted(async () => {
     await user.getUser()

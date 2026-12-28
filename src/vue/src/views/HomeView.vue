@@ -14,7 +14,7 @@
                     {{ job.galaxy_error }}
                 </v-banner>
 
-                <v-container>
+                <v-container data-tour="categories">
                     <v-row>
                         <v-col
                             v-for="(technique, key) in availableTechniques"

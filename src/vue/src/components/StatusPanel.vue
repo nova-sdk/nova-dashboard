@@ -11,6 +11,7 @@
                 v-bind="props"
                 :bg-color="AlertManager.statusColor(bannerStatus)"
                 class="cursor-pointer justify-center py-0"
+                data-tour="status"
             >
                 {{ AlertManager.statusMessage(bannerStatus) }}
             </v-banner>

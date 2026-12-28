@@ -178,12 +178,18 @@ class Dashboard:
         panel: Optional[List[Dict[str, Any]]] = None,
         user: Optional[Dict[str, Any]] = None,
         sse_fail: bool = False,
+        first_visit: bool = False,
     ) -> Page:
         """Install every mock, then navigate to ``path`` relative to the base URL.
 
-        ``path`` must not start with "/" - see :func:`base_url`.
+        ``path`` must not start with "/" - see :func:`base_url`. The site tour starts by
+        itself on a user's first visit and covers the page, so it is suppressed unless
+        ``first_visit`` is set.
         """
         page = self.page
+
+        if not first_visit:
+            page.add_init_script("window.localStorage.setItem('tour_seen', 'true')")
 
         # Installed before navigating so that every timer the app schedules (the 2s job
         # poll, the 5s status poll, the 10s slow-launch warning, the 5s snackbar) can be

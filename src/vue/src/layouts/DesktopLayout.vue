@@ -8,7 +8,7 @@
 
             <v-img :src="`${basePath}galaxy_icon.png`" alt="Galaxy Square Logo" width="20" />
         </a>
-        <v-btn size="small">
+        <v-btn data-tour="citation" size="small">
             Citing {{ galaxyAlias }}/{{ novaAlias }}
 
             <CitationPanel />
@@ -23,22 +23,26 @@
 
             <ActiveToolsPanel :tool-list="props.toolList" class="mr-4" />
         </v-btn>
-        <v-btn size="small">
+        <v-btn data-tour="report-issue" size="small">
             Report Issue
 
             <BugPanel ref="bugPanel" />
         </v-btn>
-        <v-btn icon>
+        <v-btn data-tour="help" icon>
             <v-icon>mdi-help</v-icon>
 
             <HelpPanel />
         </v-btn>
 
-        <v-btn v-if="!is_logged_in && !route.path.startsWith('/launch')" :href="loginUrl">
+        <v-btn
+            v-if="!is_logged_in && !route.path.startsWith('/launch')"
+            :href="loginUrl"
+            data-tour="login"
+        >
             Login
         </v-btn>
 
-        <v-btn v-if="is_logged_in" icon>
+        <v-btn v-if="is_logged_in" data-tour="preferences" icon>
             <v-icon>mdi-cogs</v-icon>
 
             <PreferencesPanel />
