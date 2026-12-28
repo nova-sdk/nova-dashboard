@@ -12,6 +12,7 @@
     },
     "dependencies": {
         "@mdi/font": "^7.4.47",
+        "driver.js": "^1.14.0",
         "js-cookie": "^3.0.8",
         "lodash.merge": "^4.6.2",
         "pinia": "^2.3.1",

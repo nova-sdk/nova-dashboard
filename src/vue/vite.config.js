@@ -19,6 +19,26 @@ export default defineConfig(({ mode }) => {
     // eslint-disable-next-line no-undef
     const envFile = loadEnv(mode, `${process.cwd()}/../..`, "")
 
+    // Galaxy doesn't allow cross-origin requests from localhost. With GALAXY_PROXY=true, the browser sends
+    // everything to this server, which forwards it to Django or Galaxy. Galaxy session cookies aren't available
+    // here, so requests are authenticated with the mock user's API key.
+    let proxy = undefined
+    if (envFile.GALAXY_PROXY === "true") {
+        // eslint-disable-next-line no-undef
+        process.env.VITE_GALAXY_URL = "http://localhost:5173"
+
+        const apiKey = envFile.VITE_MOCK_USER_API_KEY
+        proxy = {
+            [`^${envFile.VITE_BASE_PATH}api/(vuetify_config|status|issue)/`]:
+                "http://localhost:8080",
+            "^/api/": {
+                changeOrigin: true,
+                headers: apiKey ? { "x-api-key": apiKey } : {},
+                target: envFile.GALAXY_URL
+            }
+        }
+    }
+
     return {
         base: envFile.VITE_BASE_PATH,
         esbuild: {
@@ -36,7 +56,8 @@ export default defineConfig(({ mode }) => {
         server: {
             hmr: {
                 clientPort: 5173
-            }
+            },
+            proxy
         }
     }
 })

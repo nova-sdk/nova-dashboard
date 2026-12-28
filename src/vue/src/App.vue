@@ -23,6 +23,7 @@
                     !drawer
                 "
                 location="right center"
+                data-tour="general-tools"
                 app
                 icon
                 @click="toggleDrawer"
@@ -30,7 +31,14 @@
                 <v-icon>mdi-tools</v-icon>
                 <v-tooltip activator="parent">Tools that can be used by all techniques.</v-tooltip>
             </v-fab>
-            <v-navigation-drawer v-model="drawer" location="right" width="450" app temporary>
+            <v-navigation-drawer
+                v-model="drawer"
+                data-tour="general-tools-drawer"
+                location="right"
+                width="450"
+                app
+                temporary
+            >
                 <ToolDrawer :tool-data="genericTools" />
             </v-navigation-drawer>
 
@@ -66,13 +74,14 @@
 
 <script setup>
 import { storeToRefs } from "pinia"
-import { computed, ref } from "vue"
+import { computed, provide, ref } from "vue"
 import { RouterView } from "vue-router"
 import { useDisplay } from "vuetify"
 
 import DesktopLayout from "@/layouts/DesktopLayout.vue"
 import MobileLayout from "@/layouts/MobileLayout.vue"
 import ToolDrawer from "@/components/ToolDrawer.vue"
+import { useTour } from "@/composables/tour"
 import { getTools } from "@/router"
 import { useJobStore } from "@/stores/job"
 import { useUserStore } from "@/stores/user"
@@ -83,6 +92,7 @@ const job = useJobStore()
 const { all_jobs, jobs, running } = storeToRefs(job)
 const user = useUserStore()
 const drawer = ref(false)
+provide("startTour", useTour(drawer))
 const galaxyAlias = import.meta.env.VITE_GALAXY_ALIAS
 const galaxyUrl = import.meta.env.VITE_GALAXY_URL
 const notificationMessage = import.meta.env.VITE_NOTIFICATION_MESSAGE

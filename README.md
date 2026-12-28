@@ -38,6 +38,9 @@ After that to start the application (from the root directory):
 pixi run ./manage.py runserver_plus --insecure 0.0.0.0:8080
 ```
 
+If your browser reports CORS errors when connecting to Galaxy, set `GALAXY_PROXY=true` in your `.env`, restart the client,
+and open the dashboard on port 5173 instead of 8080. Requests are then authenticated with `VITE_MOCK_USER_API_KEY`.
+
 ## Develop
 
 Pixi will create a `.pixi` folder containing a virtual environment for this project. Please configure your IDE to use this environment.
