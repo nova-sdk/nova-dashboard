@@ -5,7 +5,7 @@ import re
 from playwright.sync_api import expect
 
 from tests.conftest import Dashboard
-from tests.support.locators import tool_row
+from tests.support.locators import content_card, tool_row
 from tests.support.tools import panel_with_empty_category
 
 

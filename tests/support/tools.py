@@ -12,7 +12,7 @@ client-side grouping run. The rules it applies (and which these fixtures exercis
 * a category with no tools at all is dropped entirely
 """
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 ToolPanel = List[Dict[str, Any]]
 
@@ -23,6 +23,7 @@ def tool(
     help_text: str = "",
     version: str = "1.0.0",
     documentation: str = "",
+    badges: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
     """Build one entry of a Galaxy tool-panel section."""
     return {
@@ -32,6 +33,7 @@ def tool(
         "help": help_text or f"<p>{name} description.</p>",
         "version": version,
         "documentation": documentation,
+        "badges": badges or [],
     }
 
 
