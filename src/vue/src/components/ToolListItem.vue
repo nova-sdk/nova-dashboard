@@ -1,11 +1,12 @@
 <!-- Creates a VListItem for launching, opening, and stopping a Galaxy tool. -->
 <template>
-    <v-list-item>
+    <v-list-item data-tour="tool">
         <template v-slot:prepend>
             <v-btn-group class="mr-2" color="secondary" density="comfortable" divided>
                 <v-btn
                     :href="getAutolaunchURL(tool.id)"
                     class="px-1"
+                    data-tour="auto-launch"
                     size="x-small"
                     width="32"
                     icon

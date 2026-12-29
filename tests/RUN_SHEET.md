@@ -157,3 +157,19 @@ Some items in the below sheet are reasonable things to test but impossible or im
 | 14.2 (TODO) | Simulate a non-JSON (e.g. raw HTML/500) response from an API endpoint | Frontend handles the malformed response without crashing (e.g. Report Issue's 400 response has no JSON body — verify graceful failure per 9.7) |
 | 14.3 | Resize the browser window across the `mdAndUp` breakpoint while a menu is open | No layout breakage or duplicated controls |
 | 14.4 | Full keyboard-only navigation through header controls and a tool row's action buttons | All interactive controls are reachable and operable via keyboard (Tab/Enter/Space) |
+
+## 15. Site Tour
+
+| ID | Steps | Expected Result |
+|---|---|---|
+| 15.1 | Load the home page for the first time (clear `tour_seen` from `localStorage`) | Tour starts by itself; after closing it and reloading, it does not start again |
+| 15.2 | Load a category page or `/launch/{tool}` for the first time | Tour does not start |
+| 15.3 | Step through the whole tour while logged in | Every step highlights the element it describes, including a tool's auto-launch link and the general tools drawer; ends on the home page with the drawer closed |
+| 15.4 | Step through the whole tour while logged out | Sign In step is shown in place of Preferences |
+| 15.5 | Step backwards from the general tools step | Returns to the category page and highlights the auto-launch link again |
+| 15.6 | Close the tour while the general tools drawer is open | Drawer closes and the page is usable |
+| 15.7 | Click "Take a Tour" in the Help panel from a category page | Panel closes and the tour starts from the home page |
+| 15.8 | Click "Take a Tour" at a narrow (mobile) viewport | Menus close; the tour ends on the hamburger menu instead of the individual header buttons |
+| 15.9 | Open the Help panel on `/launch/{tool}` | "Take a Tour" is not offered, since leaving the page would interrupt the launch |
+| 15.10 | Run the tour with no general tools configured | General tools steps are skipped |
+| 15.11 | Press the browser Back button during the tour | Tour closes |

@@ -28,6 +28,7 @@ DEBUG = os.environ["DEBUG"] != "false"
 
 ALLOWED_HOSTS = [
     "localhost",
+    "127.0.0.1",
     "nova.ornl.gov",
     "nova-dev.ornl.gov",
     "nova-test.ornl.gov",
@@ -38,6 +39,7 @@ ALLOWED_HOSTS = [
 ]
 CSRF_TRUSTED_ORIGINS = [
     "http://localhost:8080",
+    "http://127.0.0.1:8080",
     "https://nova.ornl.gov",
     "https://nova-dev.ornl.gov",
     "https://nova-test.ornl.gov",

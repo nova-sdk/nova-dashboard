@@ -15,7 +15,7 @@
                 corner of this page.
             </v-card-subtitle>
 
-            <v-card-text>
+            <v-card-text data-tour="category-tools">
                 <v-banner v-if="galaxy_error" class="bg-error text-center">
                     {{ galaxy_error }}
                 </v-banner>

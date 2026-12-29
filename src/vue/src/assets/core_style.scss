@@ -1,3 +1,27 @@
 html {
     overflow-y: auto;
 }
+
+.driver-popover.site-tour {
+    background-color: rgb(var(--v-theme-surface));
+    color: rgb(var(--v-theme-on-surface));
+    font-family: inherit;
+    max-width: 360px;
+
+    .driver-popover-next-btn {
+        background-color: rgb(var(--v-theme-primary));
+        border-color: rgb(var(--v-theme-primary));
+        color: rgb(var(--v-theme-on-primary));
+    }
+
+    .driver-popover-footer-btn {
+        font-size: 14px;
+        padding: 4px 12px;
+    }
+
+    .driver-popover-footer-btn:focus-visible,
+    .driver-popover-close-btn:focus-visible {
+        outline: 2px solid rgb(var(--v-theme-secondary));
+        outline-offset: 2px;
+    }
+}

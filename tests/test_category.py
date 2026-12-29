@@ -33,10 +33,10 @@ def test_3_3_prototype_tools_render_in_their_own_section(dashboard: Dashboard) -
     """3.3 A category's prototype tools appear under a separate Prototype Tools heading."""
     page = dashboard.open("spectroscopy")
 
-    # Scoped to the category's own card: the Tools drawer renders a "Prototype Tools"
-    # subheader too, and because a closed drawer sits off-canvas rather than hidden,
-    # an unscoped locator matches both the moment the category finishes rendering.
-    expect(content_card(page).get_by_text("Prototype Tools")).to_be_visible()
+    # Scoped to the category page: the closed Tools drawer is always in the DOM and has a
+    # "Prototype Tools" heading of its own, which Playwright also considers visible.
+    category = page.locator('[data-tour="category-tools"]')
+    expect(category.get_by_text("Prototype Tools")).to_be_visible()
     expect(tool_row(page, "Prototype Fitter")).to_be_visible()
 
 

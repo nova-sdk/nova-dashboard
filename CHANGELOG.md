@@ -1,3 +1,7 @@
+### nova-dashboard, 2.1.0
+
+* Add a site tour that runs on a user's first visit and can be replayed from the help panel (thanks to John Duggan).
+
 ### nova-dashboard, 2.0.2
 
 * Remove lingering references to Calvera (thanks to John Duggan).

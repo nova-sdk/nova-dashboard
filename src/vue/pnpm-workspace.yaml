@@ -14,10 +14,15 @@ overrides:
     immutable@>=5.0.0-beta.1 <5.1.8: ">=5.1.8"
     launch-editor@<8.2.4: ">=8.2.4"
     lodash@<=4.17.23: ">=4.18.0"
-    minimatch@<11.0.1: ">=11.0.1"
+    minimatch@<11.0.1: ^11.0.8
     nanoid@<3.3.18: ">=3.3.18"
     postcss@<8.5.18: ">=8.5.18"
-    postcss-selector-parser@<7.1.6: ">=7.1.6"
+    postcss-selector-parser@<7.1.6: ^7.1.8
     source-map-js@<1.2.2: ">=1.2.2"
     toml@<5.0.1: ">=5.0.1"
-    vite@<8.2.4: ">=8.2.4"
+    vite@<8.2.4: ^8.3.7
+    cross-spawn@>=7.0.0 <7.1.1: ^7.1.1
+    minimatch@>=7.4.0 <=11.0.7: ^11.0.8
+    postcss-selector-parser@>=7.0.0 <7.1.8: ^7.1.8
+    semver@>=7.0.0 <7.8.6: ^7.8.6
+    vite@>=8.3.0 <8.3.7: ^8.3.7
